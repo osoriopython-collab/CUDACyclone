@@ -15,7 +15,10 @@ site/
 ├── index.html                    página principal (todas as seções)
 ├── politica-de-privacidade.html  Política de Privacidade (LGPD)
 ├── termos-de-uso.html            Termos de Uso
-├── favicon.svg                   ícone do site
+├── favicon.svg                   ícone do site (símbolo da marca)
+├── img/
+│   ├── logo-simbolo.svg          símbolo para fundos claros
+│   └── logo-simbolo-claro.svg    símbolo para fundos escuros (rodapé)
 ├── css/
 │   └── style.css                 folha de estilo única (design system + seções)
 └── js/
@@ -65,6 +68,21 @@ python3 -m http.server 8000
 
 Tipografia: **Manrope** nos títulos e **Inter** nos textos (carregadas via Google Fonts,
 com fallback para fontes do sistema).
+
+### Marca
+
+O símbolo (balão de conversa + calendário + selo de confirmação) é um SVG vetorial,
+desenhado a partir da referência da marca, em duas versões: `img/logo-simbolo.svg`
+para fundos claros e `img/logo-simbolo-claro.svg` para fundos escuros. Permanece
+legível a partir de 32 px.
+
+A assinatura é composta em Manrope 800, com **"Secretarias"** em azul profundo e
+**"Digitais"** em azul — no rodapé, "Digitais" aparece em verde sobre o fundo escuro.
+O mesmo par de cores estrutura o título do hero: "Atendimento inteligente." em azul
+profundo e "Agenda organizada." em azul.
+
+Os ícones seguem o padrão do manual: traço leve dentro de um selo circular gelo com
+borda sutil.
 
 ## Seções da página principal
 

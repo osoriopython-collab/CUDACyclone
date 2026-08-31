@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Secretarias Digitais">
+  <defs>
+    <linearGradient id="sd-cab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E86AC"/>
+      <stop offset="1" stop-color="#1C6B90"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Balão de conversa -->
+  <path d="M30 79 L52 90 L34 110 Z" fill="#FFFFFF"/>
+  <circle cx="57" cy="54" r="43" fill="none" stroke="#FFFFFF" stroke-width="13"/>
+
+  <!-- Calendário -->
+  <g>
+    <rect x="37" y="33" width="63" height="55" rx="10" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7"/>
+    <path d="M37 43a10 10 0 0 1 10-10h43a10 10 0 0 1 10 10v10H37Z" fill="url(#sd-cab)"/>
+    <rect x="37" y="33" width="63" height="55" rx="10" fill="none" stroke="#247BA0" stroke-width="3.2"/>
+    <!-- Argolas -->
+    <rect x="49" y="23" width="9" height="19" rx="4.5" fill="#FFFFFF"/>
+    <rect x="51" y="25" width="5" height="15" rx="2.5" fill="#16324F"/>
+    <rect x="79" y="23" width="9" height="19" rx="4.5" fill="#FFFFFF"/>
+    <rect x="81" y="25" width="5" height="15" rx="2.5" fill="#16324F"/>
+    <!-- Grade de dias -->
+    <g fill="#DCE3EA">
+      <rect x="45" y="59" width="10" height="9" rx="2.6"/>
+      <rect x="59" y="59" width="10" height="9" rx="2.6"/>
+      <rect x="73" y="59" width="10" height="9" rx="2.6"/>
+      <rect x="45" y="73" width="10" height="9" rx="2.6"/>
+      <rect x="59" y="73" width="10" height="9" rx="2.6"/>
+    </g>
+    <rect x="73" y="73" width="10" height="9" rx="2.6" fill="#4FAF8F"/>
+  </g>
+
+  <!-- Selo de confirmação -->
+  <circle cx="94" cy="90" r="23" fill="#FFFFFF"/>
+  <circle cx="94" cy="90" r="19" fill="#4FAF8F"/>
+  <path d="m85.5 90.5 6 6 11.5-12" fill="none" stroke="#FFFFFF" stroke-width="5.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

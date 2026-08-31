@@ -76,7 +76,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 860) fechar();
+      if (window.innerWidth > 1040) fechar();
     });
   }
 
