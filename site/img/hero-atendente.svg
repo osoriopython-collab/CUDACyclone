@@ -1,0 +1,56 @@
+<!--
+  PLACEHOLDER — substitua por uma fotografia real.
+
+  Sugestão: pessoa da recepção ou profissional de saúde, luz clara,
+  fundo do consultório desfocado, enquadramento vertical.
+  Formato recomendado: 1200x1400px, .jpg ou .webp.
+
+  Como trocar:
+  1. salve a foto como site/img/hero-atendente.jpg
+  2. em index.html, mude o src de "img/hero-atendente.svg" para
+     "img/hero-atendente.jpg"
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1050" role="img"
+     aria-label="Espaço reservado para fotografia">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#F3F8FB"/>
+      <stop offset="0.5" stop-color="#E4EFF5"/>
+      <stop offset="1" stop-color="#D5E7EF"/>
+    </linearGradient>
+    <linearGradient id="luz" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="1050" fill="url(#fundo)"/>
+
+  <!-- Formas suaves, sugerindo um ambiente claro e desfocado -->
+  <circle cx="690" cy="230" r="240" fill="#FFFFFF" opacity=".55"/>
+  <circle cx="250" cy="760" r="300" fill="#FFFFFF" opacity=".35"/>
+  <circle cx="760" cy="820" r="190" fill="#4FAF8F" opacity=".10"/>
+  <circle cx="170" cy="240" r="130" fill="#247BA0" opacity=".08"/>
+  <path d="M0 0h420L120 1050H0Z" fill="url(#luz)" opacity=".55"/>
+
+  <!-- Aviso discreto de imagem provisória -->
+  <g transform="translate(450 560)">
+    <rect x="-190" y="-64" width="380" height="128" rx="22"
+          fill="#16324F" opacity=".07"/>
+    <g transform="translate(0 -18)">
+      <rect x="-26" y="-20" width="52" height="40" rx="6"
+            fill="none" stroke="#16324F" stroke-width="2.6" opacity=".45"/>
+      <circle cx="-10" cy="-6" r="5" fill="#16324F" opacity=".45"/>
+      <path d="m-24 16 16-16 12 12 9-8 13 12" fill="none" stroke="#16324F"
+            stroke-width="2.6" stroke-linejoin="round" opacity=".45"/>
+    </g>
+    <text x="0" y="26" text-anchor="middle" fill="#16324F" opacity=".62"
+          font-family="Inter, Segoe UI, sans-serif" font-size="21" font-weight="600">
+      Imagem provisória
+    </text>
+    <text x="0" y="50" text-anchor="middle" fill="#16324F" opacity=".45"
+          font-family="Inter, Segoe UI, sans-serif" font-size="15">
+      Substitua por uma fotografia real
+    </text>
+  </g>
+</svg>

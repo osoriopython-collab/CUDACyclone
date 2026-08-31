@@ -18,7 +18,8 @@ site/
 ├── favicon.svg                   ícone do site (símbolo da marca)
 ├── img/
 │   ├── logo-simbolo.svg          símbolo para fundos claros
-│   └── logo-simbolo-claro.svg    símbolo para fundos escuros (rodapé)
+│   ├── logo-simbolo-claro.svg    símbolo para fundos escuros (rodapé)
+│   └── hero-atendente.svg        ⚠️ placeholder — substitua por foto real
 ├── css/
 │   └── style.css                 folha de estilo única (design system + seções)
 └── js/
@@ -40,6 +41,20 @@ Abra `js/config.js` e substitua os valores:
 
 Todos os botões de WhatsApp da página (menu, hero, cards de contato, CTA final,
 rodapé e botão flutuante) são montados a partir desse único número.
+
+### Fotografia do topo
+
+O topo da página foi desenhado para uma fotografia à direita (recepcionista ou
+profissional de saúde, luz clara, fundo do consultório desfocado). Enquanto ela
+não existe, o site usa um placeholder abstrato com o aviso "Imagem provisória".
+
+Para trocar:
+
+1. salve a foto como `img/hero-atendente.jpg` (recomendado: 1200×1400 px, vertical);
+2. em `index.html`, mude o `src` de `img/hero-atendente.svg` para `img/hero-atendente.jpg`.
+
+O enquadramento é controlado por `object-position` na regra `.hero__foto` do CSS —
+ajuste se o rosto ficar fora de posição.
 
 Além disso, revise:
 

@@ -30,6 +30,10 @@
   <symbol id="i-whatsapp" viewBox="0 0 24 24">
     <path fill="currentColor" d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.18-1.36a9.94 9.94 0 0 0 4.86 1.24h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.04-5.16-2.92-7.04A9.88 9.88 0 0 0 12.04 2Zm0 1.86c2.17 0 4.2.84 5.73 2.38a8.05 8.05 0 0 1 2.37 5.72c0 4.47-3.63 8.1-8.1 8.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-3-.19-.31a8.05 8.05 0 0 1-1.23-4.28c0-4.47 3.63-8.1 8.1-8.1Zm-3.6 4.3c-.17 0-.44.07-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.17 1.76 2.8 4.35 3.8 2.15.83 2.59.67 3.06.62.47-.04 1.5-.61 1.72-1.21.21-.6.21-1.11.15-1.22-.06-.1-.23-.17-.48-.29-.25-.13-1.5-.74-1.73-.82-.23-.09-.4-.13-.57.12-.17.25-.65.82-.8.99-.14.17-.29.19-.54.06-.25-.12-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.38.11-.5.11-.12.25-.3.37-.44.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.37-.77-1.87-.2-.48-.4-.42-.55-.42h-.47Z"/>
   </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path fill="currentColor" d="M10.2 8.4v7.2l6-3.6-6-3.6Z"/>
+  </symbol>
   <symbol id="i-check" viewBox="0 0 24 24">
     <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 12.5 5 5L20 6.5"/>
   </symbol>
@@ -149,75 +153,112 @@
 
 <!-- ===================== Hero ===================== -->
 <section class="hero" id="inicio">
-  <div class="container hero__grade">
-    <div>
-      <span class="eyebrow">Automação para consultórios e clínicas</span>
-      <h1>
-        <span class="quebra">Atendimento inteligente.</span>
-        <span class="quebra quebra--azul">Agenda organizada.</span>
-      </h1>
-      <p class="hero__subtitulo">
-        Automatize etapas do atendimento pelo WhatsApp, agendamentos, confirmações,
-        lembretes e reagendamentos.
-      </p>
+  <div class="hero__topo">
 
-      <div class="hero__acoes">
-        <a class="btn btn--primario" href="#solucoes">Conhecer a solução</a>
-        <a class="btn btn--whatsapp" href="#contato" data-whatsapp>
-          <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-          Falar no WhatsApp
-        </a>
+    <!-- Fotografia + conversa flutuante -->
+    <div class="hero__midia" aria-hidden="true">
+      <img class="hero__foto" src="img/hero-atendente.svg" alt="" width="900" height="1050">
+      <div class="hero__vinheta"></div>
+
+      <div class="flutuantes">
+        <div class="flutuante flutuante--clinica">
+          <span class="flutuante__cabecalho">
+            <img src="img/logo-simbolo.svg" alt="" width="22" height="22">
+            Secretarias Digitais
+          </span>
+          Olá! Como posso ajudar?
+          <span class="flutuante__hora">09:30 <span class="flutuante__lido">✓✓</span></span>
+        </div>
+
+        <div class="flutuante flutuante--paciente">
+          Quero agendar uma consulta
+          <span class="flutuante__hora">09:30</span>
+        </div>
+
+        <div class="flutuante flutuante--paciente flutuante--larga">
+          Claro! Em que especialidade você gostaria de agendar?
+          <span class="flutuante__hora">09:30</span>
+        </div>
+
+        <div class="flutuante flutuante--digitando">
+          <span class="digitando"><i></i><i></i><i></i></span>
+        </div>
       </div>
-
-      <ul class="hero__selos">
-        <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Atende pelo WhatsApp</li>
-        <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Integra com a agenda</li>
-        <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Encaminha para a equipe</li>
-      </ul>
     </div>
 
-    <!-- Ilustração: exemplo de conversa -->
-    <div class="conversa" role="img"
-         aria-label="Exemplo de conversa no WhatsApp: paciente pede horário, o atendimento automatizado apresenta opções e confirma o agendamento.">
-      <div class="conversa__topo">
-        <img class="conversa__avatar" src="img/logo-simbolo.svg" alt="" width="40" height="40">
-        <div>
-          <div class="conversa__nome">Recepção · Clínica</div>
-          <div class="conversa__estado">on-line</div>
+    <!-- Texto -->
+    <div class="container">
+      <div class="hero__texto">
+        <span class="eyebrow">Automação para consultórios e clínicas</span>
+        <h1>
+          <span class="quebra">Atendimento inteligente.</span>
+          <span class="quebra quebra--azul">Agenda organizada.</span>
+        </h1>
+        <p class="hero__subtitulo">
+          Automatize o atendimento no WhatsApp, agendamentos, confirmações,
+          lembretes e reagendamentos.
+        </p>
+
+        <div class="hero__acoes">
+          <a class="btn btn--whatsapp btn--grande" href="#contato" data-whatsapp>
+            <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+            Falar no WhatsApp
+          </a>
+          <a class="link-play" href="#como-funciona">
+            <span class="link-play__icone">
+              <svg class="icone" aria-hidden="true"><use href="#i-play"></use></svg>
+            </span>
+            Ver como funciona
+          </a>
         </div>
-      </div>
-      <div class="conversa__corpo" aria-hidden="true">
-        <div class="balao balao--paciente">
-          Boa noite! Queria marcar uma consulta.
-          <span class="balao__hora">21:14</span>
-        </div>
-        <div class="balao balao--clinica">
-          Olá! Posso ajudar com o agendamento. Você já é paciente da clínica?
-          <span class="balao__hora">21:14</span>
-        </div>
-        <div class="balao balao--paciente">
-          Sim, já fui atendida ano passado.
-          <span class="balao__hora">21:15</span>
-        </div>
-        <div class="balao balao--clinica">
-          Temos estes horários disponíveis:<br>
-          <strong>Ter, 10:30</strong> · <strong>Qua, 15:00</strong> · <strong>Sex, 09:00</strong>
-          <span class="balao__hora">21:15</span>
-        </div>
-        <div class="balao balao--paciente">
-          Pode ser quarta às 15:00.
-          <span class="balao__hora">21:16</span>
-        </div>
-        <div class="balao balao--clinica">
-          Agendamento confirmado. Enviaremos um lembrete antes da consulta. ✅
-          <span class="balao__hora">21:16</span>
-        </div>
-      </div>
-      <div class="conversa__rodape">
-        <span class="ponto" aria-hidden="true"></span>
-        Exemplo ilustrativo de atendimento automatizado.
+
+        <ul class="hero__selos">
+          <li>
+            <span class="selo__icone"><svg class="icone" aria-hidden="true"><use href="#i-relogio"></use></svg></span>
+            <span>Mais tempo para o que<br>realmente importa</span>
+          </li>
+          <li>
+            <span class="selo__icone selo__icone--azul"><svg class="icone" aria-hidden="true"><use href="#i-agenda"></use></svg></span>
+            <span>Agenda organizada<br>de ponta a ponta</span>
+          </li>
+          <li>
+            <span class="selo__icone selo__icone--verde"><svg class="icone" aria-hidden="true"><use href="#i-pessoas"></use></svg></span>
+            <span>Atendimento mais rápido<br>para seus pacientes</span>
+          </li>
+        </ul>
       </div>
     </div>
+  </div>
+
+  <!-- Faixa de soluções sobreposta -->
+  <div class="container">
+    <ul class="faixa-solucoes">
+      <li class="faixa-card">
+        <span class="faixa-card__icone"><svg class="icone" aria-hidden="true"><use href="#i-chat"></use></svg></span>
+        <h3>Atendimento inicial</h3>
+        <p>Primeira resposta imediata para dúvidas e solicitações.</p>
+      </li>
+      <li class="faixa-card">
+        <span class="faixa-card__icone"><svg class="icone" aria-hidden="true"><use href="#i-agenda"></use></svg></span>
+        <h3>Agendamento</h3>
+        <p>Horários consultados e marcados direto pelo WhatsApp.</p>
+      </li>
+      <li class="faixa-card">
+        <span class="faixa-card__icone faixa-card__icone--verde"><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg></span>
+        <h3>Confirmações</h3>
+        <p>Confirmação enviada automaticamente antes da consulta.</p>
+      </li>
+      <li class="faixa-card">
+        <span class="faixa-card__icone"><svg class="icone" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+        <h3>Reagendamento</h3>
+        <p>O paciente remarca na conversa, sem ligar para a recepção.</p>
+      </li>
+      <li class="faixa-card">
+        <span class="faixa-card__icone faixa-card__icone--verde"><svg class="icone" aria-hidden="true"><use href="#i-sino"></use></svg></span>
+        <h3>Lembretes</h3>
+        <p>Lembretes automáticos pelo WhatsApp para cada consulta.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
