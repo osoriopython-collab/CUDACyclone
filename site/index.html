@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secretarias Digitais — Automação de atendimento e agendamento para clínicas</title>
+<meta name="description" content="Automatize etapas do atendimento pelo WhatsApp: agendamentos, confirmações, lembretes e reagendamentos para consultórios e clínicas.">
+<meta name="theme-color" content="#16324F">
+<link rel="canonical" href="https://secretariasdigitais.com.br/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Secretarias Digitais">
+<meta property="og:title" content="Secretarias Digitais — Atendimento inteligente. Agenda organizada.">
+<meta property="og:description" content="Automatize etapas do atendimento pelo WhatsApp: agendamentos, confirmações, lembretes e reagendamentos.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="pular-para-conteudo" href="#inicio">Pular para o conteúdo</a>
+
+<!-- ===================== Ícones (sprite SVG) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-whatsapp" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.18-1.36a9.94 9.94 0 0 0 4.86 1.24h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.04-5.16-2.92-7.04A9.88 9.88 0 0 0 12.04 2Zm0 1.86c2.17 0 4.2.84 5.73 2.38a8.05 8.05 0 0 1 2.37 5.72c0 4.47-3.63 8.1-8.1 8.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-3-.19-.31a8.05 8.05 0 0 1-1.23-4.28c0-4.47 3.63-8.1 8.1-8.1Zm-3.6 4.3c-.17 0-.44.07-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.17 1.76 2.8 4.35 3.8 2.15.83 2.59.67 3.06.62.47-.04 1.5-.61 1.72-1.21.21-.6.21-1.11.15-1.22-.06-.1-.23-.17-.48-.29-.25-.13-1.5-.74-1.73-.82-.23-.09-.4-.13-.57.12-.17.25-.65.82-.8.99-.14.17-.29.19-.54.06-.25-.12-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.38.11-.5.11-.12.25-.3.37-.44.13-.15.17-.25.25-.42.09-.17.04-.31-.02-.44-.06-.12-.56-1.37-.77-1.87-.2-.48-.4-.42-.55-.42h-.47Z"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 12.5 5 5L20 6.5"/>
+  </symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5.2l3.2 2"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5.5h16v11H9l-5 3.5v-3.5H4z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/>
+  </symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24">
+    <rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 14.5 2 2 3.8-3.8"/>
+  </symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 17V11a6 6 0 1 1 12 0v6l1.6 2.2H4.4L6 17Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 20.5a2.2 2.2 0 0 0 4 0"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14-4.6M4 13a8 8 0 0 0 14 4.6"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2.6V7H10M18 21.4V17h-4"/>
+  </symbol>
+  <symbol id="i-pessoas" viewBox="0 0 24 24">
+    <circle cx="9" cy="8.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 20c0-3.2 2.7-5.2 6-5.2s6 2 6 5.2"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 6.2a3.3 3.3 0 0 1 0 6.3M17.5 14.6c2 .8 3.5 2.5 3.5 5"/>
+  </symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.5 21 19.5H3L12 3.5Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 9.5v4.2M12 16.6v.2"/>
+  </symbol>
+  <symbol id="i-telefone" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3.5 9.5 8 7.8 10a12 12 0 0 0 6.2 6.2l2-1.7 4.5 2.5V21c-9 0-16.5-7.5-16.5-16.5H7V3.5Z"/>
+  </symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+  </symbol>
+  <symbol id="i-pilha" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3.5 8.5 4.2L12 12 3.5 7.7 12 3.5Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 12 8.5 4.3 8.5-4.3M3.5 16.3 12 20.5l8.5-4.2"/>
+  </symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M13.5 2.5 5 13.5h6L10.5 21.5 19 10.5h-6l.5-8Z"/>
+  </symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 20 6v6c0 4.6-3.2 7.7-8 9.5-4.8-1.8-8-4.9-8-9.5V6l8-3Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8.8 12 2.2 2.2 4.2-4.4"/>
+  </symbol>
+  <symbol id="i-email" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.6 7 8.4 6 8.4-6"/>
+  </symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21c4-4.4 6-7.7 6-10a6 6 0 1 0-12 0c0 2.3 2 5.6 6 10Z"/>
+    <circle cx="12" cy="11" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="i-estetoscopio" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3v5a4 4 0 0 0 8 0V3"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 12v2.5a4.5 4.5 0 0 0 9 0V13"/>
+    <circle cx="19" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="i-dente" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3c-2.2 0-3.5 1.7-3.5 4 0 3 1.3 4.4 2 8 .5 2.7 1 6 2.6 6s1.5-4.6 3.9-4.6 2.3 4.6 3.9 4.6 2.1-3.3 2.6-6c.7-3.6 2-5 2-8 0-2.3-1.3-4-3.5-4-1.8 0-2.9 1.1-5 1.1S8.8 3 7 3Z"/>
+  </symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20.2C6.5 16.6 3.5 13.7 3.5 10.3A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 3.1c0 3.4-3 6.3-8.5 9.9Z"/>
+  </symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 20.5V6l7-2.5V20.5M11 20.5V10h9v10.5M2.5 20.5h19"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M7 9v.2M7 13v.2M15.5 13.5v.2M15.5 17v.2"/>
+  </symbol>
+</svg>
+
+<!-- ===================== Cabeçalho ===================== -->
+<header class="cabecalho" data-cabecalho>
+  <div class="container cabecalho__interno">
+    <a class="marca" href="#inicio" aria-label="Secretarias Digitais — início">
+      <svg class="marca__simbolo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#16324F"/>
+        <path d="M11 15.5h18M11 20h13M11 24.5h9" stroke="#F5F8FA" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="29.5" cy="25" r="5" fill="#4FAF8F"/>
+      </svg>
+      <span>Secretarias Digitais</span>
+    </a>
+
+    <nav class="nav" id="menu-principal" data-nav aria-label="Menu principal">
+      <a href="#inicio">Início</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#para-quem">Para quem é</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn--whatsapp btn--pequeno nav__cta" href="#contato" data-whatsapp>
+        <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        Falar no WhatsApp
+      </a>
+    </nav>
+
+    <div class="cabecalho__acoes">
+      <a class="btn btn--whatsapp btn--pequeno" href="#contato" data-whatsapp>
+        <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        Falar no WhatsApp
+      </a>
+      <button class="menu-alternar" type="button" data-menu-alternar
+              aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== Hero ===================== -->
+<section class="hero" id="inicio">
+  <div class="container hero__grade">
+    <div>
+      <span class="eyebrow">Automação para consultórios e clínicas</span>
+      <h1>
+        <span class="quebra">Atendimento inteligente.</span>
+        <span class="quebra">Agenda organizada.</span>
+      </h1>
+      <p class="hero__subtitulo">
+        Automatize etapas do atendimento pelo WhatsApp, agendamentos, confirmações,
+        lembretes e reagendamentos.
+      </p>
+
+      <div class="hero__acoes">
+        <a class="btn btn--primario" href="#solucoes">Conhecer a solução</a>
+        <a class="btn btn--whatsapp" href="#contato" data-whatsapp>
+          <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+
+      <ul class="hero__selos">
+        <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Atende pelo WhatsApp</li>
+        <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Integra com a agenda</li>
+        <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Encaminha para a equipe</li>
+      </ul>
+    </div>
+
+    <!-- Ilustração: exemplo de conversa -->
+    <div class="conversa" role="img"
+         aria-label="Exemplo de conversa no WhatsApp: paciente pede horário, o atendimento automatizado apresenta opções e confirma o agendamento.">
+      <div class="conversa__topo">
+        <span class="conversa__avatar" aria-hidden="true">SD</span>
+        <div>
+          <div class="conversa__nome">Recepção · Clínica</div>
+          <div class="conversa__estado">on-line</div>
+        </div>
+      </div>
+      <div class="conversa__corpo" aria-hidden="true">
+        <div class="balao balao--paciente">
+          Boa noite! Queria marcar uma consulta.
+          <span class="balao__hora">21:14</span>
+        </div>
+        <div class="balao balao--clinica">
+          Olá! Posso ajudar com o agendamento. Você já é paciente da clínica?
+          <span class="balao__hora">21:14</span>
+        </div>
+        <div class="balao balao--paciente">
+          Sim, já fui atendida ano passado.
+          <span class="balao__hora">21:15</span>
+        </div>
+        <div class="balao balao--clinica">
+          Temos estes horários disponíveis:<br>
+          <strong>Ter, 10:30</strong> · <strong>Qua, 15:00</strong> · <strong>Sex, 09:00</strong>
+          <span class="balao__hora">21:15</span>
+        </div>
+        <div class="balao balao--paciente">
+          Pode ser quarta às 15:00.
+          <span class="balao__hora">21:16</span>
+        </div>
+        <div class="balao balao--clinica">
+          Agendamento confirmado. Enviaremos um lembrete antes da consulta. ✅
+          <span class="balao__hora">21:16</span>
+        </div>
+      </div>
+      <div class="conversa__rodape">
+        <span class="ponto" aria-hidden="true"></span>
+        Exemplo ilustrativo de atendimento automatizado.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Problema ===================== -->
+<section class="secao" id="problema">
+  <div class="container">
+    <div class="secao__cabecalho revelar">
+      <span class="eyebrow">O dia a dia da recepção</span>
+      <h2>Sua equipe precisa atender pessoas, não repetir tarefas.</h2>
+      <p class="lead">
+        Boa parte do tempo da recepção é consumida por tarefas que se repetem todos os dias.
+        Estas são as situações mais comuns em consultórios e clínicas:
+      </p>
+    </div>
+
+    <ul class="grade-problemas">
+      <li class="problema revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-chat"></use></svg>
+        <p>Mensagens aguardando resposta.</p>
+      </li>
+      <li class="problema revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-telefone"></use></svg>
+        <p>Telefone e WhatsApp ao mesmo tempo.</p>
+      </li>
+      <li class="problema revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-agenda"></use></svg>
+        <p>Confirmação manual de consultas.</p>
+      </li>
+      <li class="problema revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-refresh"></use></svg>
+        <p>Pacientes pedindo reagendamento.</p>
+      </li>
+      <li class="problema revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-sino"></use></svg>
+        <p>Lembretes enviados manualmente.</p>
+      </li>
+      <li class="problema revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-lua"></use></svg>
+        <p>Mensagens chegando fora do horário.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== Soluções ===================== -->
+<section class="secao secao--gelo" id="solucoes">
+  <div class="container">
+    <div class="secao__cabecalho secao__cabecalho--centro revelar">
+      <span class="eyebrow">Soluções</span>
+      <h2>O que pode ser automatizado</h2>
+      <p class="lead">
+        Cada etapa é configurada de acordo com a rotina da sua clínica. Você escolhe
+        o que a automação assume e o que continua com a equipe.
+      </p>
+    </div>
+
+    <div class="grade-cards">
+      <article class="card revelar">
+        <div class="card__icone"><svg class="icone" aria-hidden="true"><use href="#i-chat"></use></svg></div>
+        <h3>Atendimento inicial</h3>
+        <p>
+          A primeira resposta acontece assim que a mensagem chega, identificando o que
+          a pessoa procura e organizando o atendimento desde o começo.
+        </p>
+      </article>
+
+      <article class="card revelar">
+        <div class="card__icone"><svg class="icone" aria-hidden="true"><use href="#i-agenda"></use></svg></div>
+        <h3>Agendamento</h3>
+        <p>
+          Consulta de horários disponíveis, apresentação das opções e registro do
+          agendamento dentro da própria conversa.
+        </p>
+      </article>
+
+      <article class="card revelar card--verde">
+        <div class="card__icone"><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg></div>
+        <h3>Confirmações</h3>
+        <p>
+          Mensagens de confirmação enviadas automaticamente, com a resposta do paciente
+          registrada para a equipe acompanhar.
+        </p>
+      </article>
+
+      <article class="card revelar">
+        <div class="card__icone"><svg class="icone" aria-hidden="true"><use href="#i-sino"></use></svg></div>
+        <h3>Lembretes</h3>
+        <p>
+          Lembretes programados antes da consulta, no intervalo que fizer sentido para
+          o seu tipo de atendimento.
+        </p>
+      </article>
+
+      <article class="card revelar">
+        <div class="card__icone"><svg class="icone" aria-hidden="true"><use href="#i-refresh"></use></svg></div>
+        <h3>Reagendamento</h3>
+        <p>
+          Pedidos de remarcação tratados na conversa, com novos horários apresentados
+          e a agenda atualizada.
+        </p>
+      </article>
+
+      <article class="card revelar card--verde">
+        <div class="card__icone"><svg class="icone" aria-hidden="true"><use href="#i-pessoas"></use></svg></div>
+        <h3>Encaminhamento para atendimento humano</h3>
+        <p>
+          Situações específicas, dúvidas clínicas e casos sensíveis são direcionados
+          para a equipe, com o histórico da conversa.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Como funciona ===================== -->
+<section class="secao" id="como-funciona">
+  <div class="container">
+    <div class="secao__cabecalho revelar">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Da mensagem ao agendamento confirmado</h2>
+      <p class="lead">
+        O fluxo abaixo mostra o caminho percorrido em um atendimento. Ele é ajustado
+        conforme as regras e o funcionamento da sua clínica.
+      </p>
+    </div>
+
+    <ol class="passos">
+      <li class="passo revelar">
+        <h3>O paciente envia uma mensagem</h3>
+        <p>O contato chega pelo WhatsApp, a qualquer hora do dia.</p>
+      </li>
+      <li class="passo revelar">
+        <h3>A automação identifica o que ele precisa</h3>
+        <p>Agendar, confirmar, remarcar ou falar com a equipe.</p>
+      </li>
+      <li class="passo revelar">
+        <h3>A agenda pode ser consultada</h3>
+        <p>A disponibilidade é verificada de acordo com as regras configuradas.</p>
+      </li>
+      <li class="passo revelar">
+        <h3>Horários disponíveis são apresentados</h3>
+        <p>As opções aparecem na conversa, de forma simples e direta.</p>
+      </li>
+      <li class="passo revelar">
+        <h3>O agendamento é confirmado</h3>
+        <p>A escolha do paciente é registrada e a agenda fica atualizada.</p>
+      </li>
+      <li class="passo revelar">
+        <h3>Confirmações e lembretes podem ser enviados automaticamente</h3>
+        <p>Nos períodos definidos por você, sem depender de envio manual.</p>
+      </li>
+      <li class="passo revelar">
+        <h3>Situações específicas são encaminhadas para a equipe</h3>
+        <p>Quando o caso pede atenção humana, a conversa passa para a recepção.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== Benefícios ===================== -->
+<section class="secao secao--profundo" id="beneficios">
+  <div class="container">
+    <div class="secao__cabecalho secao__cabecalho--centro revelar">
+      <span class="eyebrow">Benefícios</span>
+      <h2>O que muda na rotina da recepção</h2>
+      <p class="lead">
+        Com as tarefas repetitivas automatizadas, a equipe passa a dedicar atenção
+        ao que realmente exige presença humana.
+      </p>
+    </div>
+
+    <ul class="grade-beneficios">
+      <li class="beneficio revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-pilha"></use></svg>
+        <h3>Mais organização.</h3>
+      </li>
+      <li class="beneficio revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-refresh"></use></svg>
+        <h3>Menos tarefas repetitivas.</h3>
+      </li>
+      <li class="beneficio revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-raio"></use></svg>
+        <h3>Atendimento mais rápido.</h3>
+      </li>
+      <li class="beneficio revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-agenda"></use></svg>
+        <h3>Agenda melhor organizada.</h3>
+      </li>
+      <li class="beneficio revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-escudo"></use></svg>
+        <h3>Menor risco de mensagens esquecidas.</h3>
+      </li>
+      <li class="beneficio revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-relogio"></use></svg>
+        <h3>Mais tempo para a equipe.</h3>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== Princípio da solução ===================== -->
+<section class="principio">
+  <div class="container">
+    <div class="principio__caixa revelar">
+      <span class="eyebrow">Nosso princípio</span>
+      <blockquote>
+        A automação cuida das tarefas repetitivas.<br>
+        Sua equipe continua cuidando das pessoas.
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Para quem é ===================== -->
+<section class="secao" id="para-quem">
+  <div class="container">
+    <div class="secao__cabecalho revelar">
+      <span class="eyebrow">Para quem é</span>
+      <h2>Feito para quem atende com hora marcada</h2>
+      <p class="lead">
+        A automação se adapta a diferentes formatos de atendimento, do consultório
+        individual à clínica com várias salas e profissionais.
+      </p>
+    </div>
+
+    <ul class="publicos">
+      <li class="publico revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-estetoscopio"></use></svg>
+        Consultórios médicos
+      </li>
+      <li class="publico revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-dente"></use></svg>
+        Clínicas odontológicas
+      </li>
+      <li class="publico revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-coracao"></use></svg>
+        Clínicas de estética e bem-estar
+      </li>
+      <li class="publico revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-pessoas"></use></svg>
+        Psicologia, nutrição e terapias
+      </li>
+      <li class="publico revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-refresh"></use></svg>
+        Fisioterapia e reabilitação
+      </li>
+      <li class="publico revelar">
+        <svg class="icone" aria-hidden="true"><use href="#i-predio"></use></svg>
+        Clínicas com várias especialidades
+      </li>
+    </ul>
+
+    <p class="nota revelar">
+      Se o seu atendimento acontece pelo WhatsApp e depende de agenda, provavelmente
+      há etapas que podem ser automatizadas. Vale conversar para entender o seu caso.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== Sobre ===================== -->
+<section class="secao secao--gelo" id="sobre">
+  <div class="container sobre">
+    <div class="revelar">
+      <span class="eyebrow">Sobre</span>
+      <h2>Secretarias Digitais</h2>
+      <p>
+        A Secretarias Digitais trabalha com automação de atendimento e agendamento para
+        consultórios e clínicas. Nosso ponto de partida é sempre a rotina real da recepção:
+        entender como as mensagens chegam, como a agenda é organizada e onde o tempo da
+        equipe está sendo consumido.
+      </p>
+      <p>
+        A partir daí, desenhamos um fluxo de atendimento no WhatsApp que assume as etapas
+        repetitivas e devolve à equipe o espaço para cuidar das pessoas. Nada substitui o
+        contato humano: a automação existe para preparar o caminho até ele.
+      </p>
+      <p>
+        Cada projeto é configurado de forma individual, respeitando as regras, os horários
+        e a linguagem da sua clínica.
+      </p>
+    </div>
+
+    <div class="sobre__valores">
+      <div class="valor revelar">
+        <h3>Atendimento em primeiro lugar</h3>
+        <p>A automação é meio, não fim. Ela existe para melhorar a experiência de quem procura a clínica.</p>
+      </div>
+      <div class="valor revelar">
+        <h3>Configuração sob medida</h3>
+        <p>Fluxos, mensagens e horários são ajustados ao funcionamento de cada consultório.</p>
+      </div>
+      <div class="valor revelar">
+        <h3>Clareza no que é automatizado</h3>
+        <p>Você sabe exatamente quais etapas a automação assume e quando a equipe entra na conversa.</p>
+      </div>
+      <div class="valor revelar">
+        <h3>Cuidado com os dados</h3>
+        <p>Tratamento de informações conforme a Lei Geral de Proteção de Dados (LGPD).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA final ===================== -->
+<section class="cta-final">
+  <div class="container cta-final__interno revelar">
+    <h2>Veja o que pode ser automatizado na sua recepção.</h2>
+    <p>
+      Converse conosco e conheça possibilidades de automação para o atendimento
+      da sua clínica.
+    </p>
+    <div class="cta-final__acoes">
+      <a class="btn btn--whatsapp" href="#contato" data-whatsapp>
+        <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        Falar no WhatsApp
+      </a>
+      <a class="btn btn--claro" href="#contato">Enviar uma mensagem</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Contato ===================== -->
+<section class="secao" id="contato">
+  <div class="container contato">
+    <div class="revelar">
+      <span class="eyebrow">Contato</span>
+      <h2>Vamos conversar sobre a sua clínica</h2>
+      <p class="lead">
+        Conte como funciona o atendimento hoje e mostraremos quais etapas podem ser
+        automatizadas. A conversa é direta, sem compromisso.
+      </p>
+
+      <div class="contato__canais">
+        <a class="canal canal--verde" href="#contato" data-whatsapp>
+          <span class="canal__icone"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg></span>
+          <span>
+            <span class="canal__rotulo">WhatsApp</span>
+            <span class="canal__valor">Fale com a nossa equipe</span>
+          </span>
+        </a>
+
+        <a class="canal" href="mailto:" data-config-bloco>
+          <span class="canal__icone"><svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg></span>
+          <span>
+            <span class="canal__rotulo">E-mail</span>
+            <span class="canal__valor" data-config="email">contato@secretariasdigitais.com.br</span>
+          </span>
+        </a>
+
+        <div class="canal" data-config-bloco>
+          <span class="canal__icone"><svg class="icone" aria-hidden="true"><use href="#i-relogio"></use></svg></span>
+          <span>
+            <span class="canal__rotulo">Horário de atendimento</span>
+            <span class="canal__valor" data-config="horario">Segunda a sexta, das 9h às 18h</span>
+          </span>
+        </div>
+
+        <div class="canal" data-config-bloco>
+          <span class="canal__icone"><svg class="icone" aria-hidden="true"><use href="#i-mapa"></use></svg></span>
+          <span>
+            <span class="canal__rotulo">Onde atendemos</span>
+            <span class="canal__valor" data-config="local">Atendimento remoto para todo o Brasil</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <form class="formulario revelar" data-form-contato novalidate>
+      <h3>Prefere escrever primeiro?</h3>
+      <p class="campo__ajuda" style="margin-bottom:20px">
+        Preencha os campos e continuaremos a conversa pelo WhatsApp.
+      </p>
+
+      <div class="campo">
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" name="nome" autocomplete="name" required>
+      </div>
+
+      <div class="campo">
+        <label for="clinica">Clínica ou consultório</label>
+        <input type="text" id="clinica" name="clinica" autocomplete="organization">
+      </div>
+
+      <div class="campo">
+        <label for="especialidade">Área de atuação</label>
+        <select id="especialidade" name="especialidade">
+          <option value="">Selecione uma opção</option>
+          <option>Consultório médico</option>
+          <option>Odontologia</option>
+          <option>Estética e bem-estar</option>
+          <option>Psicologia, nutrição ou terapias</option>
+          <option>Fisioterapia e reabilitação</option>
+          <option>Clínica com várias especialidades</option>
+          <option>Outra</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="telefone">Telefone com DDD</label>
+        <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel">
+      </div>
+
+      <div class="campo">
+        <label for="mensagem">Como funciona o atendimento hoje?</label>
+        <textarea id="mensagem" name="mensagem"
+                  placeholder="Ex.: recebemos mensagens no WhatsApp e a recepção confirma as consultas por telefone."></textarea>
+      </div>
+
+      <button class="btn btn--whatsapp btn--largo" type="submit">
+        <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        Continuar no WhatsApp
+      </button>
+
+      <p class="formulario__aviso">
+        Ao enviar, você será direcionado ao WhatsApp com a mensagem já preenchida.
+        Seus dados são tratados conforme a nossa
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>.
+      </p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== Rodapé ===================== -->
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape__grade">
+      <div>
+        <a class="marca" href="#inicio">
+          <svg class="marca__simbolo" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#FFFFFF"/>
+            <path d="M11 15.5h18M11 20h13M11 24.5h9" stroke="#16324F" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="29.5" cy="25" r="5" fill="#4FAF8F"/>
+          </svg>
+          <span>Secretarias Digitais</span>
+        </a>
+        <p class="rodape__descricao">Automação de atendimento e agendamento.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#solucoes">Soluções</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#para-quem">Para quem é</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html">Termos de Uso</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#contato" data-whatsapp>Falar no WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rodape__base">
+      <span>© <span data-ano>2026</span> Secretarias Digitais. Todos os direitos reservados.</span>
+      <span>Automação de atendimento e agendamento para consultórios e clínicas.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Botão permanente de WhatsApp -->
+<a class="whats-flutuante" href="#contato" data-whatsapp data-whats-flutuante aria-label="Falar no WhatsApp">
+  <svg class="icone" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+  Falar no WhatsApp
+</a>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

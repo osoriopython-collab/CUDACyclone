@@ -1,0 +1,90 @@
+# Site — Secretarias Digitais
+
+Site institucional e comercial da **Secretarias Digitais**, empresa de automação de
+atendimento e agendamento para consultórios e clínicas. O objetivo do site é
+transformar visitantes em conversas pelo WhatsApp.
+
+Site estático (HTML, CSS e JavaScript puro), sem build, sem dependências e sem
+framework. Pode ser publicado em qualquer hospedagem estática (GitHub Pages,
+Netlify, Vercel, Hostinger, S3, etc.).
+
+## Estrutura
+
+```
+site/
+├── index.html                    página principal (todas as seções)
+├── politica-de-privacidade.html  Política de Privacidade (LGPD)
+├── termos-de-uso.html            Termos de Uso
+├── favicon.svg                   ícone do site
+├── css/
+│   └── style.css                 folha de estilo única (design system + seções)
+└── js/
+    ├── config.js                 ⚠️ dados de contato — EDITE ESTE ARQUIVO
+    └── main.js                   menu, links de WhatsApp, animações, formulário
+```
+
+## Antes de publicar
+
+Abra `js/config.js` e substitua os valores:
+
+| Campo            | O que é                                                        |
+| ---------------- | -------------------------------------------------------------- |
+| `whatsapp`       | Número em formato internacional, só dígitos (ex.: `5511999999999`). **O valor atual é um placeholder.** |
+| `mensagemPadrao` | Texto já preenchido na conversa ao clicar nos botões.           |
+| `email`          | E-mail exibido no contato, no rodapé e nas páginas legais.      |
+| `horario`        | Horário de atendimento humano.                                  |
+| `local`          | Região atendida (deixe `""` para ocultar o bloco).              |
+
+Todos os botões de WhatsApp da página (menu, hero, cards de contato, CTA final,
+rodapé e botão flutuante) são montados a partir desse único número.
+
+Além disso, revise:
+
+- `<link rel="canonical">` e `og:*` no `<head>` do `index.html`, trocando pelo domínio real;
+- a data de "Última atualização" nas páginas de Política de Privacidade e Termos de Uso;
+- o foro/razão social nos Termos de Uso, se necessário, com apoio jurídico.
+
+## Como rodar localmente
+
+```bash
+cd site
+python3 -m http.server 8000
+# abra http://localhost:8000
+```
+
+## Identidade visual
+
+| Cor            | Hex       | Uso principal                          |
+| -------------- | --------- | -------------------------------------- |
+| Azul profundo  | `#16324F` | títulos, cabeçalho, rodapé, seção escura |
+| Azul           | `#247BA0` | botão primário, ícones, links          |
+| Verde          | `#4FAF8F` | WhatsApp, confirmações, destaques      |
+| Gelo           | `#F5F8FA` | fundos de seção                        |
+| Grafite        | `#24313D` | texto corrido                          |
+| Branco         | `#FFFFFF` | fundo base e cards                     |
+
+Tipografia: **Manrope** nos títulos e **Inter** nos textos (carregadas via Google Fonts,
+com fallback para fontes do sistema).
+
+## Seções da página principal
+
+Início (hero) · Problema · Soluções · Como funciona · Benefícios · Princípio da
+solução · Para quem é · Sobre · CTA final · Contato · Rodapé.
+
+## Comportamento
+
+- **Botão de WhatsApp permanente**: fixo no cabeçalho e flutuante após a rolagem.
+- **Formulário de contato**: não depende de servidor — monta uma mensagem
+  organizada com os dados preenchidos e abre a conversa no WhatsApp.
+- **Menu mobile**: abre/fecha por botão, fecha com `Esc` ou ao clicar em um item.
+- **Item de menu ativo**: destacado conforme a seção visível.
+- **Animações de entrada**: desativadas automaticamente para quem usa
+  `prefers-reduced-motion`.
+- **Acessibilidade**: link "pular para o conteúdo", foco visível, HTML semântico,
+  `aria-label` nos controles e ícones marcados como decorativos.
+
+## Conteúdo
+
+O site não utiliza números, estatísticas, quantidade de clientes, avaliações ou
+resultados. Todas as afirmações descrevem o funcionamento do serviço, sem promessas
+de desempenho. O exemplo de conversa no topo é identificado como ilustrativo.
